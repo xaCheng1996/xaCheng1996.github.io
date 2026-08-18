@@ -1,31 +1,87 @@
-A Github Pages template for academic websites. This was forked (then detached) by [Stuart Geiger](https://github.com/staeiou) from the [Minimal Mistakes Jekyll Theme](https://mmistakes.github.io/minimal-mistakes/), which is © 2016 Michael Rose and released under the MIT License. See LICENSE.md.
+# xacheng1996.github.io — personal academic website
 
-I think I've got things running smoothly and fixed some major bugs, but feel free to file issues or make pull requests if you want to improve the generic template / theme.
+A single-file, dependency-free static site (no Jekyll build step). Academic style,
+light/dark theme, responsive.
 
-### Note: if you are using this repo and now get a notification about a security vulnerability, delete the Gemfile.lock file. 
+## Files
 
-# Instructions
+```
+index.html          ← the entire site (HTML + CSS + a little JS, all inline)
+.nojekyll           ← tells GitHub Pages to serve files as-is (skip Jekyll)
+images/bio.jpg      ← your profile photo (carried over from the old site)
+images/teasers/     ← ADD THESE: one teaser figure per paper (see below)
+files/cv.pdf        ← ADD THIS: your CV. The "CV" button in the top bar links here.
+```
 
-1. Register a GitHub account if you don't have one and confirm your e-mail (required!)
-1. Fork [this repository](https://github.com/academicpages/academicpages.github.io) by clicking the "fork" button in the top right. 
-1. Go to the repository's settings (rightmost item in the tabs that start with "Code", should be below "Unwatch"). Rename the repository "[your GitHub username].github.io", which will also be your website's URL.
-1. Set site-wide configuration and create content & metadata (see below -- also see [this set of diffs](http://archive.is/3TPas) showing what files were changed to set up [an example site](https://getorg-testacct.github.io) for a user with the username "getorg-testacct")
-1. Upload any files (like PDFs, .zip files, etc.) to the files/ directory. They will appear at https://[your GitHub username].github.io/files/example.pdf.  
-1. Check status by going to the repository settings, in the "GitHub pages" section
-1. (Optional) Use the Jupyter notebooks or python scripts in the `markdown_generator` folder to generate markdown files for publications and talks from a TSV file.
+## Scope of the publications list
 
-See more info at https://academicpages.github.io/
+The Publications section shows **only your first-author papers** (8 of them). Co-authored
+work is intentionally omitted and pointed to via a "full list on Google Scholar" note at
+the bottom of the section. To surface a co-authored paper too, copy a `<div class="pub">`
+block from `index.html` into the right year.
 
-## To run locally (not on GitHub Pages, to serve on your own computer)
+## Teaser figures
 
-1. Clone the repository and made updates as detailed above
-1. Make sure you have ruby-dev, bundler, and nodejs installed: `sudo apt install ruby-dev ruby-bundler nodejs`
-1. Run `bundle clean` to clean up the directory (no need to run `--force`)
-1. Run `bundle install` to install ruby dependencies. If you get errors, delete Gemfile.lock and try again.
-1. Run `bundle exec jekyll liveserve` to generate the HTML and serve it from `localhost:4000` the local server will automatically rebuild and refresh the pages on change.
+Every listed paper has a teaser-figure box. Until you add an image it shows a clean
+"TEASER" placeholder (never a broken image); drop a PNG into `images/teasers/` with the
+matching filename and it appears automatically. Expected filenames (also in
+`images/teasers/README.txt`):
 
-# Changelog -- bugfixes and enhancements
+| Paper | File |
+|---|---|
+| Fair Deepfake Detectors Can Generalize (NeurIPS 2025) | `fair-deepfake-generalize.png` |
+| Social Debiasing for Fair Multi-modal LLMs (ICCV 2025) | `social-debiasing-mllm.png` |
+| Towards Generalizable Deepfake Detection / PRR (ACM ToMM) | `primary-region-regularization.png` |
+| Diffusion Facial Forgery Detection (ACM MM 2024) | `diffusion-forgery-detection.png` |
+| Sample Less, Learn More (ACM MM 2023) | `sample-less-learn-more.png` |
+| Voice-Face Homogeneity Tells Deepfake (ACM ToMM 2023) | `voice-face-homogeneity.png` |
+| Multi-Relation Extraction / GAME (IEEE TBD 2022) | `multi-relation-extraction.png` |
+| Audio-driven Talking Video Frame Restoration (IEEE TMM 2021) | `audio-driven-restoration.png` |
 
-There is one logistical issue with a ready-to-fork template theme like academic pages that makes it a little tricky to get bug fixes and updates to the core theme. If you fork this repository, customize it, then pull again, you'll probably get merge conflicts. If you want to save your various .yml configuration files and markdown files, you can delete the repository and fork it again. Or you can manually patch. 
+Roughly 4:3 (e.g. 800×600) looks best; the box scales any image to fit without cropping.
+The image is also a clickable link to the paper.
 
-To support this, all changes to the underlying code appear as a closed issue with the tag 'code change' -- get the list [here](https://github.com/academicpages/academicpages.github.io/issues?q=is%3Aclosed%20is%3Aissue%20label%3A%22code%20change%22%20). Each issue thread includes a comment linking to the single commit or a diff across multiple commits, so those with forked repositories can easily identify what they need to patch.
+## Deploy to GitHub Pages
+
+Your site lives in the repo `xacheng1996/xacheng1996.github.io`. Replace its contents
+with this folder:
+
+```bash
+# from inside a clone of xacheng1996.github.io
+# (back up the old Jekyll files first if you want to keep them)
+cp -R /Users/harry/Desktop/xacheng1996-website/. .
+git add -A
+git commit -m "Redesign: clean single-file academic site"
+git push
+```
+
+GitHub Pages redeploys automatically in ~1 minute. Because `.nojekyll` is present,
+Pages serves `index.html` directly — no build, nothing to break.
+
+> **Add your CV:** drop your CV PDF at `files/cv.pdf`. Until you do, the CV button
+> 404s. If you'd rather not have a CV button, delete the `<a class="cv" ...>CV</a>`
+> line in `index.html`.
+
+## How to maintain it
+
+Everything is plain HTML in `index.html`, grouped into clearly-labeled sections.
+
+- **Add a news item** — copy one `<li>` inside `<ul class="news">` and edit the date/text.
+  Add a `<span class="award">…</span>` for a highlight.
+- **Add a publication** — copy one `<div class="pub">…</div>` block inside the right
+  `year-block`. Each block has a `<a class="pub-teaser">` (figure + placeholder) and a
+  `<div class="pub-body">` (title/authors/meta/links); point the teaser `<img src>` at a
+  new file in `images/teasers/`. Wrap your own name in `<span class="me">Harry Cheng</span>`
+  for the bold-underline. Add `class="pub selected"` to feature a paper in a highlighted
+  card. Venue tag = `<span class="venue">`; ranking = `<span class="ccf a">` (gold, CCF-A)
+  or `<span class="ccf">` (CCF-B/C).
+- **Colors / fonts** — edit the CSS variables in `:root` (and `:root[data-theme="dark"]`)
+  at the top of the `<style>` block. The accent is `--accent`.
+
+## Preview locally
+
+```bash
+cd /Users/harry/Desktop/xacheng1996-website
+python3 -m http.server 8000
+# open http://localhost:8000
+```
